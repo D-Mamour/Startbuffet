@@ -1,0 +1,187 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traiteurs</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/969e854641.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/traiteurs.css' %}" />
+  </head>  
+
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <img src="images/logo.png" alt="logo" />
+        </div>
+
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="#">Restaurants</a></li>
+          <li><a href="dashboard.html">Cours de Cuisine</a></li>
+          <li><a href="traiteurs.html">Traiteurs</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+{% if user.is_authenticated %}
+<form class="row g-3" method="post" action="{% url 'logout' %}"> 
+    {% csrf_token %}
+    <div>
+        <button class="btn btn-primary"  type="submit"> Se deconnecter </button>
+    </div>
+  </form>
+  {% else %}
+        <a href="{% url "login" %}" class="btn-primary">Connexion</a>
+      
+  {% endif %}
+  
+      </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Nos Traiteurs</h1>
+        <p>
+          Découvrez nos traiteurs professionnels pour vos événements, mariages
+          et réceptions.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FILTRES ================= -->
+    <section class="filters">
+      <div class="filter">
+        <h3>Filtres</h3>
+
+        <!-- <div class="filter-flex"> -->
+          <div class="filter-row">
+            <label for="Specialite">Spécialité</label>
+            <select>
+              <option>Toutes les spécialités</option>
+              <option>Sénégalaise</option>
+              <option>Africaine</option>
+              <option>Européenne</option>
+            </select>
+          </div>
+
+          <div class="filter-row">
+            <label for="Statut">Statut</label>
+            <select>
+              <option>Tous les traiteurs</option>
+              <option>Vérifiés</option>
+              <option>Non vérifiés</option>
+            </select>
+          </div>
+        <!-- </div> -->
+
+        <div>
+          <button class="btn filter-btn">
+            <i class="fa-solid fa-filter"></i> Filtrer
+          </button>
+          <button class="reset-btn">
+            <i class="fa-solid fa-arrows-rotate"></i> Réinitialiser
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LISTE TRAITEURS ================= -->
+    <section class="traiteurs">
+        {% for traiteur in traiteurs %}
+      <div class="traiteur-card">
+        <div class="traiteur-verifie">
+          <span class="verified"
+            ><i class="fa-solid fa-circle-check"></i> Vérifié</span
+          >
+          <img src="images/plat-1.jpeg" alt="plat-1" />
+        </div>
+        <div class="traiteur-info">
+          <p><i class="fa-solid fa-circle"></i> 1979 ans d'expérience</p>
+          <p>{{ traiteur.description }}</p>
+
+          <h4>Spécialité :</h4>
+          <span>Francaise</span>
+          <span>Indienne</span>
+
+          <p><i class="fa-solid fa-phone"></i> {{ traiteur.telephone }}</p>
+        </div>
+
+        <div class="traiteur-action">
+          <span class="rating">⭐ 5.0</span>
+          <a href="{% url 'detail_traiteur' traiteur.id %}" class="btn-small">Voir le profil</a>
+        </div>
+      </div>
+
+
+      {%endfor%}
+
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta">
+      <h2>Vous êtes traiteur ?</h2>
+      <p>Rejoignez notre réseau et développez votre activité événementielle.</p>
+      <a href="{% url 'ajouter_traiteur' %}" class="btn-primary-1">
+        Devenir traiteur
+      </a>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="footer-container">
+        <div>
+          <h4>À propos</h4>
+          <ul>
+            <li><a href="">Qui sommes-nous</a></li>
+            <li><a href="">Notre mission</a></li>
+            <li><a href="">Mentions légales</a></li>
+            <li><a href="">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="">Restaurants</a></li>
+            <li><a href="">Cours de cuisine</a></li>
+            <li><a href="">Traiteur</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Espace Pro</h4>
+          <ul>
+            <li><a href="">Devenir partenaire</a></li>
+            <li><a href="">Connexion</a></li>
+            <li><a href="">FAQ Professionnels</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="">Star-Buffet</a></li>
+            <li><a href="">Dakar, Sénégal</a></li>
+            <li><a href="">+221 77 000 00 00</a></li>
+            <li><a href="">contact@startbuffet.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="footer-bottom">© 2025 Star-Buffet — Tous droits réservés</div>
+    </footer>
+  </body>
+</html>
