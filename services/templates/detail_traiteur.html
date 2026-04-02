@@ -23,7 +23,7 @@
     <header>
       <nav class="navbar">
         <div class="logo">
-          <img src="images/logo.png" alt="logo" />
+          <img src="{% static 'images/logo.png' %}" alt="logo" />
         </div>
 
         <ul>
@@ -41,7 +41,7 @@
 
     <!-- ================= HERO ================= -->
     <section class="hero">
-      <img src="images/plat-1.jpeg" alt="Plat du traiteur" />
+      <img src="{{ traiteur.image.url }}" alt="{{ traiteur.nomcomplet }}" />
 
       <section class="hero-info">
         <span class="rating">⭐ 0.0 / 5</span>

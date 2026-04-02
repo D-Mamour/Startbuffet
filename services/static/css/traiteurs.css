@@ -105,9 +105,8 @@ a.btn-primary-1 {
   background: linear-gradient(
       -90deg,
       rgba(0, 0, 0, 0.8),
-      rgba(194, 119, 78, 0.3)
-    ),
-    url("images/banner-caterers.jpg") center/cover no-repeat;
+      rgba(194, 119, 78, 0.3)),
+    url("../images/banner-caterers.jpg") center/cover no-repeat;
   color: white;
   padding: 135px 24px;
   text-align: center;
